@@ -1,0 +1,206 @@
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #0d0d0d;
+  overflow: hidden;
+  font-family: system-ui, sans-serif;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Bottom-centered square canvas */
+#three-container {
+  position: fixed;
+  bottom: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 300px;
+  z-index: 1;
+  cursor: grab;
+}
+
+#three-container:active {
+  cursor: grabbing;
+}
+
+/* Audio controls */
+.audio-controls {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 14px;
+  z-index: 10;
+}
+
+.audio-controls button {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: #f1f1f1;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+}
+
+.audio-controls button:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: scale(1.08);
+}
+
+.play-btn {
+  width: 54px;
+  height: 54px;
+  font-size: 1.1rem;
+}
+
+/* Audio uploader & playlist */
+.audio-uploader {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #f1f1f1;
+  font-family: system-ui, sans-serif;
+  width: 220px;
+}
+
+.upload-btn {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+  font-weight: bold;
+  text-align: center;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.upload-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: scale(1.05);
+}
+
+.playlist {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px 15px;
+  border-radius: 8px;
+  max-height: 150px;
+  overflow-y: auto;
+  backdrop-filter: blur(5px);
+  display: flex;
+  flex-direction: column;
+  width: 105%;
+}
+
+.playlist h4 {
+  margin: 0 0 8px 0;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.playlist ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.playlist li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  width: 100%;
+}
+
+.playlist li.playing {
+  color: #1db954;
+  font-weight: bold;
+}
+
+.song-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 8px;
+}
+
+.playlist button {
+  background: transparent;
+  border: none;
+  color: #f1f1f1;
+  cursor: pointer;
+}
+
+/* Optional sphere glow container */
+.sphere-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Floating particles (optional) */
+.floating-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+/* Sphere container */
+.sphere-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Optional glowing halo around sphere */
+.sphere-container::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  box-shadow: 0 0 40px 15px rgba(255, 255, 255, 0.15);
+  animation: pulse 3s infinite ease-in-out;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.2; }
+  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.4; }
+}
